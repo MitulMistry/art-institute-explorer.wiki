@@ -28,7 +28,7 @@ column name | data type | details
 id | integer | not null, primary key
 title | string
 alt_text | string
-artist_name | string
+artist_title | string
 image_url | string | not null
 created_at | datetime | not null
 updated_at | datetime | not null
