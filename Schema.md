@@ -1,0 +1,95 @@
+# PostgreSQL Database Schema
+
+## `users`
+column name | data type | details
+--------- | --------- | ---------
+`id` | integer | not null, primary key
+`username` | string | not null, indexed, unique
+`email` | string | not null, indexed, unique
+`bio` | text
+`password_digest` | string | not null
+`session_token` | string | not null, indexed, unique
+`avatar` | blob
+`created_at` | datetime | not null
+`updated_at` | datetime | not null
+
+* index on username, unique: true
+* index on email, unique: true
+* index on session_token, unique: true
+* Has many collections
+* Has many likes
+* Has many liked collections through likes
+* Has one attached avatar
+
+
+## `artworks`
+column name | data type | details
+--------- | --------- | ---------
+id | integer | not null, primary key
+title | string
+alt_text | string
+artist_name | string
+image_url | string | not null
+created_at | datetime | not null
+updated_at | datetime | not null
+
+* index on image_url
+* Has many collection_artworks
+* Has many collections through collection_artworks
+
+## `collections`
+column name | data type | details
+--------- | --------- | ---------
+id | integer | not null, primary key
+description | text
+user_id | integer | not null, indexed, foreign key
+created_at | datetime | not null
+updated_at | datetime | not null
+
+* user_id references users
+* index on user_id
+* Belongs to user
+* Has many collectoin_artworks
+* Has many artworks through collection artworks
+
+## `collection_artworks`
+column name | data type | details
+--------- | --------- | ---------
+id | integer | not null, primary key
+collection_id | integer | not null, indexed, foreign key
+artwork_id | integer | not null, indexed, foreign key
+created_at | datetime | not null
+updated_at | datetime | not null
+
+* collection_id references collections
+* artwork_id references artworks
+* index on [:collection_id, :user_id], unique: true
+
+## `likes`
+column name | data type | details
+--------- | --------- | ---------
+id | integer | not null, primary key
+user_id | integer | not null, indexed, foreign key
+collection_id | integer | not null, indexed, foreign key
+created_at | datetime | not null
+updated_at | datetime | not null
+
+* user_id references users
+* collection_id references collections
+* index on [:collection_id, :user_id], unique: true
+
+_We don't need a separate index for collection_id or user_id because the first index adds it for us._
+
+## `comments`
+column name | data type | details
+--------- | --------- | ---------
+id | integer | not null, primary key
+user_id | integer | not null, indexed, foreign key
+body | text | not null
+collection_id | integer | not null, indexed, foreign key
+created_at | datetime | not null
+updated_at | datetime | not null
+
+* user_id references users
+* collection_id references collections
+* index on [:collection_id, :user_id], unique: true
