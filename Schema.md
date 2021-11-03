@@ -37,7 +37,7 @@ updated_at | datetime | not null
 * Has many collection_artworks
 * Has many collections through collection_artworks
 
-The artwork id should not be auto-incremented. It should be set to the same artwork id from the AIC API to make it easier to check for duplicates in this database.
+_The artwork id should not be auto-incremented. It should be set to the same artwork id from the AIC API to make it easier to check for duplicates in this database._
 
 ## `collections`
 column name | data type | details
