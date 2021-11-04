@@ -8,6 +8,7 @@ These are the back end routes that will be implemented using the [Rails router](
 * `GET /api/users` - return users
 * `POST /api/users` - sign up
 * `PATCH /api/users` - edit user profile
+* `DELETE/api/users` - delete user account
 
 ### `session`
 * `POST /api/session` - log in
