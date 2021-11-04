@@ -23,6 +23,7 @@ This is a sample state for what the Redux store should like (on the React front 
         id: 5,
         username: "aic_user1",
         description: "A collection of art",
+        likes: 3,
         artworks: {
           27992: {
             id: 27992,
@@ -40,6 +41,7 @@ This is a sample state for what the Redux store should like (on the React front 
         id: 7,
         username: "aic_user2",
         description: "Another collection of art",
+        likes: 5,
         artworks: {
           27992: {
             id: 27992,
