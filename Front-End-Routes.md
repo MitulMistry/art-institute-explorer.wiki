@@ -1,0 +1,29 @@
+These are the front end routes that will be implemented using [React Router](https://reactrouter.com/).
+* `/`
+  * `Splash`
+* `/login`
+  * `SessionForm`
+* `/signup`
+  * `SessionForm`
+* `/users/:userId`
+  * `ProfileComponent`
+  * `CollectionIndex`
+    * `CollectionIndexItem`
+* `/artworks`
+  * `ArtworkIndex`
+    * `ArtworkIndexItem`
+* `/artworks/:artoworkId`
+  * `ArtworkShow`
+* `/artworks/saved`
+  * `ArtworkIndex`
+    * `ArtworkIndexItem`
+* `/collections`
+  * `CollectionIndex`
+    * `CollectionIndexItem`
+* `/collections/new`
+  * `CollectionForm`
+* `/collections/:collectionId`
+  * `CollectionShow`
+  * `CommentForm`
+* `/collections/:id/edit`
+  * `CollectionForm`
