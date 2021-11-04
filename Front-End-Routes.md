@@ -12,7 +12,7 @@ These are the front end routes that will be implemented using [React Router](htt
 * `/artworks`
   * `ArtworkIndex`
     * `ArtworkIndexItem`
-* `/artworks/:artoworkId`
+* `/artworks/:artworkId`
   * `ArtworkShow`
 * `/artworks/saved`
   * `ArtworkIndex`
