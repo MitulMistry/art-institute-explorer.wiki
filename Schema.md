@@ -1,6 +1,6 @@
-# PostgreSQL Database Schema
+This is the PostgreSQL database schema for the application.
 
-## `users`
+### `users`
 column name | data type | details
 --------- | --------- | ---------
 `id` | integer | not null, primary key
@@ -21,7 +21,7 @@ column name | data type | details
 * Has many liked collections through likes
 * Has one attached avatar
 
-## `artworks`
+### `artworks`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
@@ -38,7 +38,7 @@ updated_at | datetime | not null
 
 _The artwork id should not be auto-incremented. It should be set to the same artwork id from the AIC API to make it easier to check for duplicates in this database._
 
-## `saved_artworks`
+### `saved_artworks`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
@@ -52,7 +52,7 @@ updated_at | datetime | not null
 * artwork_id references artworks
 * index on [:artwork_id, :user_id], unique: true
 
-## `collections`
+### `collections`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
@@ -67,7 +67,7 @@ updated_at | datetime | not null
 * Has many collectoin_artworks
 * Has many artworks through collection artworks
 
-## `collection_artworks`
+### `collection_artworks`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
@@ -81,7 +81,7 @@ updated_at | datetime | not null
 * artwork_id references artworks
 * index on [:collection_id, :user_id], unique: true
 
-## `likes`
+### `likes`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
@@ -97,7 +97,7 @@ updated_at | datetime | not null
 
 _We don't need a separate index for collection_id or user_id because the first index adds it for us._
 
-## `comments`
+### `comments`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
