@@ -21,7 +21,6 @@ column name | data type | details
 * Has many liked collections through likes
 * Has one attached avatar
 
-
 ## `artworks`
 column name | data type | details
 --------- | --------- | ---------
@@ -38,6 +37,20 @@ updated_at | datetime | not null
 * Has many collections through collection_artworks
 
 _The artwork id should not be auto-incremented. It should be set to the same artwork id from the AIC API to make it easier to check for duplicates in this database._
+
+## `saved_artworks`
+column name | data type | details
+--------- | --------- | ---------
+id | integer | not null, primary key
+user_id | integer | not null, indexed, foreign key
+artwork_id | integer | not null, indexed, foreign key
+created_at | datetime | not null
+updated_at | datetime | not null
+
+* Join table between users and artworks
+* user_id references users
+* artwork_id references artworks
+* index on [:artwork_id, :user_id], unique: true
 
 ## `collections`
 column name | data type | details
@@ -63,6 +76,7 @@ artwork_id | integer | not null, indexed, foreign key
 created_at | datetime | not null
 updated_at | datetime | not null
 
+* Join table between collections and artworks
 * collection_id references collections
 * artwork_id references artworks
 * index on [:collection_id, :user_id], unique: true
@@ -76,6 +90,7 @@ collection_id | integer | not null, indexed, foreign key
 created_at | datetime | not null
 updated_at | datetime | not null
 
+* Join table between users and collections
 * user_id references users
 * collection_id references collections
 * index on [:collection_id, :user_id], unique: true
