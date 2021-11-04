@@ -1,5 +1,3 @@
-# Rails Back End Routes
-
 These are the back end routes that will be implemented using the [Rails router](https://guides.rubyonrails.org/routing.html).
 
 ## HTML
