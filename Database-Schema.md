@@ -56,6 +56,7 @@ updated_at | datetime | not null
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
+title | string | not null
 description | text
 user_id | integer | not null, indexed, foreign key
 created_at | datetime | not null
@@ -64,7 +65,7 @@ updated_at | datetime | not null
 * user_id references users
 * index on user_id
 * Belongs to user
-* Has many collectoin_artworks
+* Has many collection_artworks
 * Has many artworks through collection artworks
 
 ### `collection_artworks`
@@ -81,7 +82,7 @@ updated_at | datetime | not null
 * artwork_id references artworks
 * index on [:collection_id, :user_id], unique: true
 
-### `likes`
+### `collection_likes`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
@@ -97,13 +98,13 @@ updated_at | datetime | not null
 
 _We don't need a separate index for collection_id or user_id because the first index adds it for us._
 
-### `comments`
+### `collection_comments`
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
 user_id | integer | not null, indexed, foreign key
-body | text | not null
 collection_id | integer | not null, indexed, foreign key
+body | text | not null
 created_at | datetime | not null
 updated_at | datetime | not null
 
