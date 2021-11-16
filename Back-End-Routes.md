@@ -30,11 +30,11 @@ These are the back end routes that will be implemented using the [Rails router](
 * `PATCH /api/collections/:id` - edit a collection
 * `DELETE /api/collections/:id` - delete a collection
 
-### `likes`
-* `POST /api/likes` - like a collection
-* `DELETE /api/likes/:id` - unlike a collection
+### `collection_likes`
+* `POST /api/collection_likes` - like a collection
+* `DELETE /api/collection_likes/:id` - unlike a collection
 
-### `comments`
-* `POST /api/comments` - create a comment on a collection
-* `PATCH /api/comments` - edit a comment on a collection
-* `DELETE /api/comments/:id` - delete a comment on a collection
+### `collection_comments`
+* `POST /api/collection_comments` - create a comment on a collection
+* `PATCH /api/collection_comments` - edit a comment on a collection
+* `DELETE /api/collection_comments/:id` - delete a comment on a collection
