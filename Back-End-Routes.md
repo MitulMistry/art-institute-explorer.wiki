@@ -6,8 +6,9 @@ These are the back end routes that will be implemented using the [Rails router](
 ## API Endpoints
 ### `users`
 * `GET /api/users` - return users
+* `GET /api/users/:id` - return user
 * `POST /api/users` - sign up
-* `PATCH /api/users` - edit user profile
+* `PUT/PATCH /api/users` - edit user profile
 * `DELETE/api/users` - delete user account
 
 ### `session`
@@ -27,7 +28,7 @@ These are the back end routes that will be implemented using the [Rails router](
 * `GET /api/collections` - return relevant collections (filtered by data/params)
 * `GET /api/collections/:id` - return a collection
 * `POST /api/collections` - create a collection
-* `PATCH /api/collections/:id` - edit a collection
+* `PUT/PATCH /api/collections/:id` - edit a collection
 * `DELETE /api/collections/:id` - delete a collection
 
 ### `collection_likes`
@@ -36,5 +37,5 @@ These are the back end routes that will be implemented using the [Rails router](
 
 ### `collection_comments`
 * `POST /api/collection_comments` - create a comment on a collection
-* `PATCH /api/collection_comments` - edit a comment on a collection
+* `PUT/PATCH /api/collection_comments` - edit a comment on a collection
 * `DELETE /api/collection_comments/:id` - delete a comment on a collection
