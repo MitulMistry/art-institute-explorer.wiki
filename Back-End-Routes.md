@@ -17,6 +17,7 @@ These are the back end routes that will be implemented using the [Rails router](
 
 ### `artworks`
 * `GET /api/artworks` - return relevant artworks (filtered by data/params)
+* `GET /api/artworks/search` - return relevant artworks based on search query (`?q=cats`)
 * `GET /api/artworks/:id` - return an artwork 
 
 ### `saved_artworks`
