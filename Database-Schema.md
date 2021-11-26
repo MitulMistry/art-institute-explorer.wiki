@@ -25,6 +25,7 @@ column name | data type | details
 column name | data type | details
 --------- | --------- | ---------
 id | integer | not null, primary key
+aic_id | integer | not null, indexed, unique
 title | string
 alt_text | string
 artist_title | string
@@ -33,6 +34,7 @@ created_at | datetime | not null
 updated_at | datetime | not null
 
 * index on image_url
+* index on aic_id, unique: true
 * Has many collection_artworks
 * Has many collections through collection_artworks
 
