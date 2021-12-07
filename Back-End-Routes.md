@@ -38,6 +38,9 @@ These are the back end routes that will be implemented using the [Rails router](
 * `DELETE /api/v1/collection_likes/:id` - unlike a collection
 
 ### `collection_comments`
+* `GET /api/v1/collection_comments` - return collection comments
+* `GET /api/v1/collection_comments/collection/:id` - return comments for a particular collection
+* `GET /api/v1/collection_comments/:id` - return a collection comment
 * `POST /api/v1/collection_comments` - create a comment on a collection
 * `PUT/PATCH /api/v1/collection_comments` - edit a comment on a collection
 * `DELETE /api/v1/collection_comments/:id` - delete a comment on a collection
